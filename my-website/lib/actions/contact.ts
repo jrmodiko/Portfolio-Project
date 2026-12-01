@@ -89,7 +89,7 @@ export async function submitContact(
   // The service role bypasses RLS, so this works server-side regardless of RLS policies.
   const supabase = createServerClient();
 
-  const { error } = await supabase.from("contact_submissions").insert({
+  const { error } = await supabase.from("contact_messages").insert({
     name,
     email,
     message,

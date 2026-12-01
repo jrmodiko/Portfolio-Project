@@ -1,14 +1,11 @@
 import Reveal from "@/app/components/reveal";
 import ContactForm from "@/app/components/contact-form";
+import BgElements from "@/app/components/bg-elements";
 
 export default function Contact() {
   return (
     <main className="flex-1 relative bg-grid overflow-hidden">
-      <div className="stars" aria-hidden="true" />
-      <div className="nebula" aria-hidden="true" />
-      <div className="mesh-bg" aria-hidden="true" />
-      <div className="blob blob-1 float" aria-hidden="true" />
-      <div className="blob blob-2" aria-hidden="true" />
+      <BgElements />
 
       <section className="relative mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:px-8">
         <Reveal delay={80}>

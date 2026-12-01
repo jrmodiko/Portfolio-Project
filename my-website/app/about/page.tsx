@@ -1,4 +1,5 @@
 import Reveal from "@/app/components/reveal";
+import BgElements from "@/app/components/bg-elements";
 
 const skills = ["Python", "JavaScript", "TypeScript", "HTML", "CSS", "Tailwind CSS"];
 const education = [
@@ -14,11 +15,7 @@ const certifications = [
 export default function About() {
   return (
     <main className="flex-1 relative bg-grid overflow-hidden">
-      <div className="stars" aria-hidden="true" />
-      <div className="nebula" aria-hidden="true" />
-      <div className="mesh-bg" aria-hidden="true" />
-      <div className="blob blob-1 float" aria-hidden="true" />
-      <div className="blob blob-2" aria-hidden="true" />
+      <BgElements />
       <section className="relative px-4 pt-24 pb-32 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <Reveal delay={80}>

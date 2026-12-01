@@ -7,9 +7,6 @@ import { usePathname } from "next/navigation";
 import { submitContact } from "@/lib/actions/contact";
 import type { ContactFormState } from "@/lib/actions/contact";
 
-const inputClass =
-  "mt-1 block w-full rounded-xl border border-card-border bg-card px-4 py-3 text-sm text-foreground placeholder-text-muted/60 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-background";
-
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
@@ -37,7 +34,7 @@ export default function ContactForm() {
   return (
     <form
       action={formAction}
-      className="space-y-6 rounded-[2rem] glass-strong border border-primary/20 p-8 shadow-glow md:p-12 cosmic-glow"
+      className="space-y-6 rounded-2xl glass-card-strong border border-white/[0.08] p-6 md:p-8 cosmic-glow"
     >
       {/* Honeypot field: invisible to humans, often auto-filled by bots. */}
       <div style={{ display: "none" }} aria-hidden="true">
@@ -55,7 +52,7 @@ export default function ContactForm() {
         <label htmlFor="name" className="block text-sm font-medium text-foreground">
           Name
         </label>
-        <input id="name" name="name" type="text" required className={inputClass} />
+        <input id="name" name="name" type="text" required className="input-field" />
         {state.fieldErrors?.name && (
           <p className="mt-1 text-sm text-accent">{state.fieldErrors.name}</p>
         )}
@@ -70,7 +67,7 @@ export default function ContactForm() {
           name="email"
           type="email"
           required
-          className={inputClass}
+          className="input-field"
         />
         {state.fieldErrors?.email && (
           <p className="mt-1 text-sm text-accent">{state.fieldErrors.email}</p>
@@ -81,7 +78,7 @@ export default function ContactForm() {
         <label htmlFor="message" className="block text-sm font-medium text-foreground">
           Message
         </label>
-        <textarea id="message" name="message" rows={4} required className={inputClass} />
+        <textarea id="message" name="message" rows={4} required className="input-field" />
         {state.fieldErrors?.message && (
           <p className="mt-1 text-sm text-accent">{state.fieldErrors.message}</p>
         )}
@@ -90,14 +87,16 @@ export default function ContactForm() {
       <SubmitButton />
 
       {state.message && (
-        <p
+        <div
           className={
-            "mt-4 text-sm text-center font-medium" +
-            (state.success ? " text-primary" : " text-accent")
+            "mt-4 p-4 rounded-xl text-sm font-medium text-center" +
+            (state.success
+              ? " bg-green-500/10 border border-green-500/20 text-green-400"
+              : " bg-red-500/10 border border-red-500/20 text-red-400")
           }
         >
           {state.message}
-        </p>
+        </div>
       )}
     </form>
   );

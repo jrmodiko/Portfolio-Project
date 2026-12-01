@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/app/components/auth-provider";
 import type { Project } from "@/lib/data";
+import BgElements from "@/app/components/bg-elements";
 
 type Mode = "list" | "form";
 
@@ -139,11 +140,7 @@ export default function Admin() {
 
   return (
     <main className="flex-1 relative bg-grid overflow-hidden">
-      <div className="stars" aria-hidden="true" />
-      <div className="nebula" aria-hidden="true" />
-      <div className="mesh-bg" aria-hidden="true" />
-      <div className="blob blob-1 float" aria-hidden="true" />
-      <div className="blob blob-2" aria-hidden="true" />
+      <BgElements />
       <section className="relative px-4 pt-20 pb-24 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center justify-between mb-8 animate-fade-in">

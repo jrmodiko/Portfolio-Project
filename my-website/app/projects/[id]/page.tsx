@@ -1,14 +1,11 @@
 import Link from "next/link";
 import Reveal from "@/app/components/reveal";
+import BgElements from "@/app/components/bg-elements";
 
 export default function ProjectDetail() {
   return (
     <main className="flex-1 relative bg-grid overflow-hidden">
-      <div className="stars" aria-hidden="true" />
-      <div className="nebula" aria-hidden="true" />
-      <div className="mesh-bg" aria-hidden="true" />
-      <div className="blob blob-1 float" aria-hidden="true" />
-      <div className="blob blob-2" aria-hidden="true" />
+      <BgElements />
       <section className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-32 text-center">
         <Reveal delay={80}>
           <h1 className="text-5xl font-extrabold tracking-tight text-foreground sm:text-6xl mb-6 text-cosmic">

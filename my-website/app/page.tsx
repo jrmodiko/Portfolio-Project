@@ -3,26 +3,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Reveal from "@/app/components/reveal";
+import BgElements from "@/app/components/bg-elements";
+import ProjectCard from "@/app/components/project-card";
 
 interface Project {
   id: string;
   title: string;
   shortDescription: string;
   tech: string[];
-}
-
-// Per-card glow colors for visual definition
-const CARD_GLOWS = [
-  "glow-cosmic",
-  "glow-emerald",
-  "glow-blue",
-  "glow-rose",
-  "glow-amber",
-  "glow-violet",
-];
-
-function getCardGlow(index: number) {
-  return CARD_GLOWS[index % CARD_GLOWS.length];
 }
 
 const STATS_WITHOUT_PROJECTS = [
@@ -51,11 +39,7 @@ export default function Home() {
 
   return (
     <main className="flex-1 relative bg-grid overflow-hidden">
-      <div className="stars" aria-hidden="true" />
-      <div className="nebula" aria-hidden="true" />
-      <div className="mesh-bg" aria-hidden="true" />
-      <div className="blob blob-1 float" aria-hidden="true" />
-      <div className="blob blob-2" aria-hidden="true" />
+      <BgElements />
 
       <section className="relative px-4 pt-24 pb-32 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto text-center">
@@ -140,8 +124,8 @@ export default function Home() {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {loading ? (
               Array.from({ length: 3 }).map((_, i) => (
-                <Reveal key={i} variant="up" delay={i * 100} className="min-h-[260px]">
-                  <div className={`h-full glass-card-strong rounded-2xl p-6 flex flex-col ${getCardGlow(i)} border border-white/[0.12]`}>
+                <Reveal key={i} variant="up" delay={i * 100} className="min-h-[420px]">
+                  <div className="h-full glass-card-strong rounded-2xl p-6 flex flex-col glow-cosmic border border-white/[0.12]">
                     <div className="animate-pulse rounded bg-white/[0.08] h-6 w-3/4 mb-4" />
                     <div className="animate-pulse rounded bg-white/[0.08] h-4 w-full mb-6 flex-1" />
                     <div className="flex gap-2">
@@ -153,31 +137,15 @@ export default function Home() {
                 </Reveal>
               ))
             ) : projects.length > 0 ? (
-              projects.map((project, index) => {
-                const glow = getCardGlow(index);
-                return (
-                  <Reveal key={project.id} variant="up" className="min-h-[260px] card-enter">
-                    <div className={`h-full glass-card-strong rounded-2xl p-6 flex flex-col border border-white/[0.12] ${glow} hover:border-white/30 hover:-translate-y-2`}>
-                      <h3 className="text-lg font-semibold text-foreground mb-2 card-title-glow">
-                        {project.title}
-                      </h3>
-                      <p className="text-sm text-foreground/90 line-clamp-3 flex-1 mb-4">
-                        {project.shortDescription}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {project.tech.map((t) => (
-                          <span
-                            key={t}
-                            className="inline-flex items-center rounded-lg border border-white/[0.15] px-2.5 py-0.5 text-[10px] font-semibold text-foreground/90 uppercase tracking-tighter tech-pill"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </Reveal>
-                );
-              })
+              projects.map((project, index) => (
+                <Reveal
+                  key={project.id}
+                  variant="up"
+                  className="min-h-[420px] card-enter"
+                >
+                  <ProjectCard project={project} index={index} />
+                </Reveal>
+              ))
             ) : (
               <div className="col-span-full text-center py-20 animate-fade-in">
                 <p className="text-muted">No projects yet.</p>

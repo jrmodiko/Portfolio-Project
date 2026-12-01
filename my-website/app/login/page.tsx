@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/app/components/auth-provider";
+import BgElements from "@/app/components/bg-elements";
 
 export default function Login() {
   const { login, loading: authLoading, session } = useAuth();
@@ -39,11 +40,7 @@ export default function Login() {
 
   return (
     <main className="flex-1 relative bg-grid overflow-hidden">
-      <div className="stars" aria-hidden="true" />
-      <div className="nebula" aria-hidden="true" />
-      <div className="mesh-bg" aria-hidden="true" />
-      <div className="blob blob-1 float" aria-hidden="true" />
-      <div className="blob blob-2" aria-hidden="true" />
+      <BgElements />
 
       <section className="relative px-4 pt-20 pb-24 sm:px-6 lg:px-8">
         <div className="max-w-md mx-auto">
