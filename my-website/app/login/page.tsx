@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/app/components/auth-provider";
 import BgElements from "@/app/components/bg-elements";
+import Reveal from "@/app/components/reveal";
 
 export default function Login() {
   const { login, loading: authLoading, session } = useAuth();
@@ -44,7 +45,7 @@ export default function Login() {
 
       <section className="relative px-4 pt-20 pb-24 sm:px-6 lg:px-8">
         <div className="max-w-md mx-auto">
-          <div className="rounded-[2rem] glass-strong p-8 md:p-12 mx-auto max-w-md reveal-scale animate-fade-in cosmic-glow">
+          <Reveal variant="scale" className="rounded-[2rem] glass-strong p-8 md:p-12 mx-auto max-w-md cosmic-glow">
             <div className="text-center mb-10">
               <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl mb-2 text-cosmic">
                 Admin Login
@@ -124,7 +125,7 @@ export default function Login() {
                 ← Back to home
               </Link>
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
     </main>

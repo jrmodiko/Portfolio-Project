@@ -109,3 +109,31 @@ export async function submitContact(
     message: "Thanks! Your message has been sent successfully.",
   };
 }
+
+/**
+ * Fetch all contact messages, newest first.
+ * Uses the service-role client so it bypasses RLS (admin-only page).
+ */
+export async function getContactMessages(): Promise<
+  Array<{ id: string; name: string; email: string; message: string; created_at: string; read: boolean }>
+> {
+  const supabase = createServerClient();
+  const { data, error } = await supabase
+    .from("contact_messages")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("[getContactMessages] Supabase error:", error);
+    return [];
+  }
+
+  return (data ?? []).map((row) => ({
+    id: row.id,
+    name: row.name,
+    email: row.email,
+    message: row.message,
+    created_at: row.created_at,
+    read: row.read ?? false,
+  }));
+}
