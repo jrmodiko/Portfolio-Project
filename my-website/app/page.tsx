@@ -2,16 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import type { Project } from "@/lib/data";
 import Reveal from "@/app/components/reveal";
 import BgElements from "@/app/components/bg-elements";
 import ProjectCard from "@/app/components/project-card";
 
-interface Project {
-  id: string;
-  title: string;
-  shortDescription: string;
-  tech: string[];
-}
 
 const STATS_WITHOUT_PROJECTS = [
   { value: "7", label: "IT Specialist certificates" },

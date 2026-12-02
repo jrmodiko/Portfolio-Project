@@ -3,21 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import type { Project } from "@/lib/data";
 import Reveal from "@/app/components/reveal";
 import BgElements from "@/app/components/bg-elements";
 import ProjectCard from "@/app/components/project-card";
 
-interface Project {
-  id: string;
-  title: string;
-  shortDescription: string;
-  description: string;
-  tech: string[];
-  image?: string;
-  githubUrl?: string;
-  liveUrl?: string;
-  featured?: boolean;
-}
 
 export default function Projects() {
   const router = useRouter();
