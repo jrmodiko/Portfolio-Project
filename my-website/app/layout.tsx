@@ -13,7 +13,7 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-};
+});
 
 export const metadata: Metadata = {
   title: {
@@ -42,13 +42,11 @@ export const metadata: Metadata = {
     description:
       "Full-stack developer portfolio showcasing projects, skills, and experience. Built with Next.js, React, and TypeScript.",
   },
-};
-
-export const defaultViewport = {
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 1,
-  userScalable: true,
+  viewport: {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 1,
+  },
 };
 
 export const dynamic = "force-dynamic";
