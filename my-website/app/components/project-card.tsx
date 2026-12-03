@@ -30,7 +30,7 @@ export default function ProjectCard({
 
   return (
     <div
-      className={`rounded-2xl glass-card-strong border border-white/[0.08] flex flex-col min-h-[420px] ${glow} transition-all duration-500 hover:-translate-y-2 hover:border-white/12`}
+      className={`rounded-2xl glass-card-strong border border-white/[0.08] flex flex-col min-h-[440px] ${glow} transition-all duration-500 hover:-translate-y-2 hover:border-white/12 md:min-h-[480px]`}
       onClick={onClick}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}

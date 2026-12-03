@@ -38,11 +38,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors ${
-                  pathname === link.href
-                    ? "text-primary"
-                    : "text-muted hover:text-foreground"
-                }`}
+                className="text-sm font-medium transition-colors"
               >
                 {link.label}
               </Link>
@@ -63,6 +59,24 @@ export default function Navbar() {
               </div>
             ) : null}
           </div>
+
+          {/* Mobile hamburger menu button */}
+          <button
+            id="mobile-menu-btn"
+            className="md:hidden flex items-center gap-2 p-2 rounded-lg hover:bg-primary/10 transition-colors"
+            aria-label="Open menu"
+          >
+            <svg
+              className="w-6 h-6 text-primary"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
         </div>
       </div>
     </nav>
